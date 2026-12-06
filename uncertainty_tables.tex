@@ -1,0 +1,63 @@
+\section{Additional statistical diagnostics}
+Whole-trace resampling retains within-trace dependence. These percentile intervals are conditional on the fitted classifier and synthetic scenario; six test clusters limit coverage accuracy. Resampling persons retains within-person dependence, conditional on the calibrated channel; it does not propagate channel-estimation uncertainty.
+\subsection{Held-out event-observer uncertainty}
+\begin{center}\small\begin{longtable}{lrrrrr}\toprule
+Policy & Noise (ms) & AUC & 95\% interval & TPR (\%) & 95\% interval\\\midrule\endhead
+Immediate & 0 & 0.999 & 0.999--0.999 & 98.40 & 98.16--98.76\\
+Immediate & 1 & 0.885 & 0.883--0.887 & 8.06 & 7.56--8.55\\
+Slack-20 & 0 & 0.746 & 0.743--0.749 & 29.66 & 29.00--30.34\\
+Slack-20 & 1 & 0.665 & 0.660--0.669 & 3.40 & 3.17--3.60\\
+RandSlack & 0 & 0.714 & 0.711--0.717 & 5.55 & 5.17--6.00\\
+RandSlack & 1 & 0.696 & 0.692--0.700 & 3.81 & 3.43--4.38\\
+Blind-20 & 0 & 0.503 & 0.495--0.512 & 1.19 & 1.04--1.32\\
+Blind-20 & 1 & 0.502 & 0.496--0.507 & 0.69 & 0.59--0.85\\
+\bottomrule\end{longtable}\end{center}
+\subsection{Person-level bootstrap at 50 actions}
+\begin{center}\small\begin{longtable}{lrrrr}\toprule
+Policy & Correlation & Linkage & TPR (\%) & 95\% interval\\\midrule\endhead
+Slack-20 & 0.0 & 1.0 & 72.52 & 69.66--74.61\\
+Slack-20 & 0.0 & 0.8 & 59.50 & 56.89--61.68\\
+Slack-20 & 0.6 & 1.0 & 54.35 & 52.06--57.45\\
+Slack-20 & 0.6 & 0.8 & 47.12 & 44.06--49.88\\
+\bottomrule\end{longtable}\end{center}
+\subsection{Conditional channel with different group priors}
+\begin{center}\small\begin{longtable}{lrr}\toprule
+Policy & Prior & MI (bits)\\\midrule\endhead
+Immediate & 0.0333 & 0.11693\\
+Immediate & 0.2000 & 0.52317\\
+Slack-20 & 0.0333 & 0.06012\\
+Slack-20 & 0.2000 & 0.20676\\
+RandSlack & 0.0333 & 0.01662\\
+RandSlack & 0.2000 & 0.08712\\
+Blind-20 & 0.0333 & 0.00004\\
+Blind-20 & 0.2000 & 0.00016\\
+\bottomrule\end{longtable}\end{center}
+\subsection{MI estimates and trace-level Monte Carlo uncertainty}
+\begin{center}\small\begin{longtable}{lrrr}\toprule
+Policy & Feature & Mean (bits) & 95\% half-width\\\midrule\endhead
+Blind-20 & mi4 & 0.000050 & 0.000026\\
+Blind-20 & mi1 & 0.000563 & 0.000152\\
+Blind-20 & mi\_window & 0.000000 & 0.000000\\
+Blind-20 & mi\_exact & 0.000021 & 0.000011\\
+Immediate & mi4 & 0.135304 & 0.001547\\
+Immediate & mi1 & 0.168806 & 0.002277\\
+Immediate & mi\_window & 0.016067 & 0.000248\\
+Immediate & mi\_exact & 0.000000 & 0.000001\\
+RandSlack & mi4 & 0.022724 & 0.000368\\
+RandSlack & mi1 & 0.024893 & 0.000423\\
+RandSlack & mi\_window & 0.020369 & 0.000259\\
+RandSlack & mi\_exact & 0.000000 & 0.000001\\
+Slack-20 & mi4 & 0.026907 & 0.000470\\
+Slack-20 & mi1 & 0.041266 & 0.000491\\
+Slack-20 & mi\_window & 0.023949 & 0.000381\\
+Slack-20 & mi\_exact & 0.064096 & 0.001157\\
+\bottomrule\end{longtable}\end{center}
+\subsection{Bias correction and iid permutation diagnostic}
+\begin{center}\small\begin{longtable}{lrrrr}\toprule
+Policy & MI-MM & Mean null & Mean null P95 & Urgent atom (\%)\\\midrule\endhead
+Blind-20 & 0.000008 & 0.000007 & 0.000323 & 4.631\\
+Immediate & 0.168806 & 0.000174 & 0.000622 & 0.000\\
+RandSlack & 0.024365 & 0.000178 & 0.000658 & 0.000\\
+Slack-20 & 0.040710 & 0.000182 & 0.000672 & 28.355\\
+\bottomrule\end{longtable}\end{center}
+The null is calculated only under stationary independent marks; it is not an exchangeability argument for clustered urgency. Fine-bin estimates in the primary table and archived CSV remain uncorrected; the correction above is a sensitivity analysis.

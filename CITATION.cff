@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper."
+title: "The Cost of Trust: reproducibility package"
+version: 2.3.0
+date-released: 2026-12-05
+license: MIT
+authors:
+  - family-names: Kuruganti
+    given-names: Vas
+preferred-citation:
+  type: article
+  title: "The Cost of Trust: Timing Privacy and Distributed Deadline-Constrained Scheduling for Blockchain-Enabled Agentic AI"
+  authors:
+    - family-names: Kuruganti
+      given-names: Vas
+  year: 2026
+  status: unpublished

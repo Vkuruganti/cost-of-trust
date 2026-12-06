@@ -1,0 +1,22 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+.DS_Store
+*.db
+*.db-wal
+*.db-shm
+# LaTeX build byproducts
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
